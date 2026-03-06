@@ -14,17 +14,17 @@ public class MathController {
             @PathParam("numberOne") String numberOne,
             @PathParam("numberTwo") String numberTwo
     ) throws Exception {
-        if(!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new IllegalAccessException();
+        if (!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new IllegalAccessException();
         return convertToDouble(numberOne) + convertToDouble(numberTwo);
     }
 
-    private Double convertToDouble(String numberTwo) {
+    private Double convertToDouble(String strNumber) {
         return 1D;
     }
 
     private boolean isNumeric(String strNumber) {
         if (strNumber == null || strNumber.isEmpty()) return false;
-        String number = strNumber.replace(",", "."); //R$ 5,00 USD 5.0
+        String number = strNumber.replace(",", ".");
         return number.matches("[-+]?[0-9]*\\.?[0-9]+");
     }
 
